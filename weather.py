@@ -11,12 +11,13 @@ try :
     longitude = geo_data['results'][0]['longitude']
 
     
-    weather_url = f"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m"
+    weather_url = f"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m,relative_humidity_2m"
     weather_response = requests.get(weather_url)
     weather_data = weather_response.json()
 
     temperature = weather_data['current']['temperature_2m']
-    print(f"{city}: {temperature}°C")
+    humidity = weather_data['current']['relative_humidity_2m']
+    print(f"{city}: {temperature}°C, Humidity: {humidity}%")
 
 except KeyError:
     print("Please enter correct city name !")
